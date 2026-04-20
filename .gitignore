@@ -33,8 +33,12 @@ Thumbs.db
 .env
 .env.local
 
-# Processed zip (large binary)
+# Large data files
 data/processed_files/processed_files.zip
+data/raw-data2/
+
+# Preprocessed outputs (regenerable)
+outputs/timeseries/
 
 # Workspace file
 outputs/hypoxia_lab.code-workspace
