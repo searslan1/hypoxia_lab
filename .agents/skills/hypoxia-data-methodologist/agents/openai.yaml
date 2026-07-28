@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hipoksi Veri ve Modelleme Uzmanı"
+  short_description: "Direktöre bağlı WBP, istatistik ve ML uzmanı"
+  default_prompt: "Use $hypoxia-data-methodologist under the root scientific director to audit WBP data and return a reproducible evidence package."
+policy:
+  allow_implicit_invocation: false

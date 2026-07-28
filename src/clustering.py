@@ -40,6 +40,7 @@ def find_optimal_k(
     if hasattr(X, "values"):
         X = X.values
     X = np.asarray(X, dtype=float)
+    X = StandardScaler().fit_transform(X)
 
     inertias = {}
     for k in range(k_range[0], k_range[1] + 1):

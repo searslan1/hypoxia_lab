@@ -1,6 +1,4 @@
-"""
-GLMM (Karma Etkili Model): Feature ~ Group + (1|Subject)
-"""
+"""Feature-level linear mixed models: Feature ~ Group + (1|Subject)."""
 import warnings
 
 import numpy as np
@@ -27,7 +25,8 @@ FEATURE_COLUMNS = [
 
 def run_glmm(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """
-    Her öznitelik için MixedLM: Feature ~ C(Group) + (1|Subject)
+    Her öznitelik için MixedLM: Feature ~ C(Group) + (1|Subject).
+    Function name is kept for backward compatibility with older tests/scripts.
     Returns: {feature: summary DataFrame}
     """
     results = {}

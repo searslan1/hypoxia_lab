@@ -1,0 +1,9 @@
+Group,Phenotype_0,Phenotype_1,Phenotype_2,Phenotype_3,Phenotype_4,Toplam
+CON,0,8,0,4,0,12
+CSH_CON,9,0,2,0,1,12
+CSH_DMSO,8,0,4,0,0,12
+CSH_IBU,2,0,10,0,0,12
+CSH_IST,7,0,3,0,2,12
+CSH_KET,0,0,12,0,0,12
+CSH_SB,2,0,10,0,0,12
+DMSO,0,3,0,9,0,12

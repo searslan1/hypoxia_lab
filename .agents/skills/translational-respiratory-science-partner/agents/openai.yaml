@@ -1,0 +1,6 @@
+interface:
+  display_name: "Baş Translasyonel Bilim Ortağı"
+  short_description: "Projenin kök bilimsel direktörü ve orkestratörü"
+  default_prompt: "Use $translational-respiratory-science-partner to direct the next hypoxia project decision, route specialist work, and integrate the evidence."
+policy:
+  allow_implicit_invocation: true

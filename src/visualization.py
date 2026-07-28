@@ -434,22 +434,24 @@ def plot_twoway_interaction(df_long: pd.DataFrame, output_dir: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# YENİ: GLMM Forest Plot (β Katsayıları)
+# Feature-level LMM Forest Plot (β Katsayıları)
 # ---------------------------------------------------------------------------
 
 def plot_glmm_forest(glmm_dir: str, output_dir: Path) -> None:
     """
-    GLMM β katsayılarını forest plot olarak gösterir.
+    Feature-level LMM β katsayılarını forest plot olarak gösterir.
     Her feature için ilaç gruplarının etkisi (Intercept hariç).
     """
     import glob as glob_mod
 
     output_dir = Path(output_dir)
-    glmm_files = sorted(glob_mod.glob(f"{glmm_dir}/glmm_Feature_*.csv"))
+    glmm_files = sorted(glob_mod.glob(f"{glmm_dir}/lmm_feature_Feature_*.csv"))
+    if not glmm_files:
+        glmm_files = sorted(glob_mod.glob(f"{glmm_dir}/glmm_Feature_*.csv"))
     if not glmm_files:
         return
 
-    # Tüm GLMM sonuçlarını birleştir
+    # Tüm feature-level LMM sonuçlarını birleştir
     all_rows = []
     for f in glmm_files:
         df = pd.read_csv(f)
@@ -486,14 +488,14 @@ def plot_glmm_forest(glmm_dir: str, output_dir: Path) -> None:
 
         feature_label = FEATURE_LABELS.get(feature, feature.replace("Feature_", ""))
         ax.set_title(
-            f"GLMM Forest Plot: {feature_label}\n"
+            f"Feature-level LMM Forest Plot: {feature_label}\n"
             f"Kırmızı = p < 0.05, Gri = anlamsız | Referans: CON grubu",
             fontsize=11,
         )
         ax.grid(True, axis="x", alpha=0.3)
         plt.tight_layout()
         fig.savefig(
-            output_dir / f"glmm_forest_{feature}.png",
+            output_dir / f"lmm_feature_forest_{feature}.png",
             dpi=150, bbox_inches="tight",
         )
         plt.close()

@@ -42,3 +42,10 @@ outputs/timeseries/
 
 # Workspace file
 outputs/hypoxia_lab.code-workspace
+
+# Büyük ikili / ham kaynak — repoya girmez (yerelde durur)
+*.pdf
+data/raw-data
+data/processed_files
+ZAMANA BAĞLI WBP ÖLÇÜMLERİ-1/
+*_transkript.txt

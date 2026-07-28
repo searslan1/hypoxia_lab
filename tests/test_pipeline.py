@@ -10,9 +10,10 @@ from src.clustering import (
     fit_kmeans,
     get_clustering_features,
 )
-from src.dataset_builder import build_dataset
+from src.dataset_builder import build_dataset, build_long_dataset
 from src.feature_engineering import engineer_features
 from src.mixed_models import run_glmm
+from src.repeated_measures import run_repeated_measures_lmm
 from src.statistics import run_anova, run_posthoc
 from src.validation import run_all_validations
 
@@ -75,6 +76,7 @@ def test_clustering_runs():
     assert len(inertias) >= 2
     df_out, _, _, cols = fit_kmeans(df_feat, n_clusters=optimal_k)
     assert "Phenotype" in df_out.columns
+    assert len(cols) > 0
     count_table, density_table = build_group_phenotype_table(df_out)
     assert len(count_table) > 0
     assert "Toplam" in count_table.columns
@@ -89,3 +91,41 @@ def test_glmm_runs():
     for feature, table in results.items():
         assert "Parameter" in table.columns
         assert "Coef" in table.columns
+
+
+@pytest.mark.skipif(not DATA_DIR.exists(), reason="data/processed_files not found")
+def test_repeated_measures_lmm_runs_with_expected_outputs():
+    df = build_dataset(DATA_DIR)
+    df_long = build_long_dataset(df)
+    results = run_repeated_measures_lmm(df_long)
+
+    assert len(results.fixed_effects) > 0
+    assert not results.model_summary.empty
+    assert not results.phase_contrasts.empty
+    assert not results.interaction_contrasts.empty
+    assert not results.missing_report.empty
+
+    required = {
+        "protocol",
+        "parameter",
+        "term",
+        "coef",
+        "p_value",
+        "n_obs",
+        "converged",
+    }
+    first_table = next(iter(results.fixed_effects.values()))
+    assert required.issubset(first_table.columns)
+
+    acute = results.interaction_contrasts[
+        (results.interaction_contrasts["protocol"] == "Acute")
+        & (results.interaction_contrasts["group"] == "DMSO")
+        & (results.interaction_contrasts["reference_group"] == "CON")
+    ]
+    chronic = results.interaction_contrasts[
+        (results.interaction_contrasts["protocol"] == "Chronic")
+        & (results.interaction_contrasts["reference_group"] == "CSH_CON")
+    ]
+    assert not acute.empty
+    assert not chronic.empty
+    assert results.missing_report["has_missing"].any()

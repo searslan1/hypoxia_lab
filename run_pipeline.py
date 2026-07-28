@@ -9,6 +9,7 @@ from src.clustering import (
 from src.dataset_builder import build_dataset, build_long_dataset
 from src.feature_engineering import engineer_features
 from src.mixed_models import run_glmm
+from src.repeated_measures import run_repeated_measures_lmm
 from src.statistics import (
     run_anova,
     run_posthoc,
@@ -64,36 +65,53 @@ df_features.to_csv(OUTPUT_DIR / "features.csv", index=False)
 print("Feature dataset created:", df_features.shape)
 
 
-# 6. Görselleştirmeler
+# 6. Repeated-measures Linear Mixed Models (ana faz analizi)
+lmm_results = run_repeated_measures_lmm(df_long)
+for (protocol, parameter), table in lmm_results.fixed_effects.items():
+    table.to_csv(
+        OUTPUT_DIR / f"lmm_fixed_effects_{protocol.lower()}_{parameter}.csv",
+        index=False,
+    )
+lmm_results.model_summary.to_csv(OUTPUT_DIR / "lmm_model_summary.csv", index=False)
+lmm_results.phase_contrasts.to_csv(OUTPUT_DIR / "lmm_phase_contrasts.csv", index=False)
+lmm_results.interaction_contrasts.to_csv(
+    OUTPUT_DIR / "lmm_interaction_contrasts.csv",
+    index=False,
+)
+lmm_results.missing_report.to_csv(OUTPUT_DIR / "lmm_missing_report.csv", index=False)
+print("Repeated-measures LMM:", len(lmm_results.model_summary), "models")
+
+
+# 7. Görselleştirmeler
 generate_all_visualizations(df_features, OUTPUT_DIR / "figures", df_long=df_long)
 
 
-# 7. Gruplar arası One-Way ANOVA (feature bazlı)
+# 8. Gruplar arası One-Way ANOVA (feature bazlı; exploratory)
 anova_results = run_anova(df_features)
 for feature, table in anova_results.items():
     table.to_csv(OUTPUT_DIR / f"anova_{feature}.csv")
 
 
-# 8. Two-Way ANOVA (Grup × Zaman interaksiyonu)
+# 9. Two-Way ANOVA (Grup × Zaman interaksiyonu; exploratory)
 twoway_results = run_twoway_anova(df_long)
 for protocol, table in twoway_results.items():
     table.to_csv(OUTPUT_DIR / f"twoway_anova_{protocol.lower()}.csv", index=False)
 print("Two-Way ANOVA:", list(twoway_results.keys()))
 
 
-# 9. Post-hoc: Tukey HSD
+# 10. Post-hoc: Tukey HSD
 tukey_results = run_posthoc(df_features)
 for feature, table in tukey_results.items():
     table.to_csv(OUTPUT_DIR / f"tukey_{feature}.csv", index=False)
 
-# 10. Post-hoc: Bonferroni
+# 11. Post-hoc: Bonferroni
 bonf_results = run_posthoc_bonferroni(df_features, method="bonferroni")
 for feature, table in bonf_results.items():
     table.to_csv(OUTPUT_DIR / f"bonferroni_{feature}.csv", index=False)
 print("Bonferroni post-hoc:", len(bonf_results), "features")
 
 
-# 11. K-Means kümeleme
+# 12. K-Means kümeleme
 try:
     X_cluster = get_clustering_features(df_features)
     inertias, optimal_k = find_optimal_k(X_cluster)
@@ -110,14 +128,14 @@ except Exception as e:
     print("Clustering skipped:", e)
 
 
-# 12. GLMM
+# 13. Feature-level Linear Mixed Models (supportive/exploratory)
 glmm_results = run_glmm(df_features)
 for feature, table in glmm_results.items():
-    table.to_csv(OUTPUT_DIR / f"glmm_{feature}.csv", index=False)
-print("GLMM:", len(glmm_results), "models")
+    table.to_csv(OUTPUT_DIR / f"lmm_feature_{feature}.csv", index=False)
+print("Feature-level LMM:", len(glmm_results), "models")
 
 
-# 13. Ek görselleştirmeler
+# 14. Ek görselleştirmeler
 FIG_DIR = OUTPUT_DIR / "figures"
 
 # One-Way ANOVA özet ısı haritası
