@@ -2,6 +2,12 @@
 
 Bu repo hem Codex hem Claude Code ile çalışılmaktadır. **Çalışma kuralları, skill hiyerarşisi ve persona tanımları [AGENTS.md](AGENTS.md) dosyasındadır — göreve başlamadan önce onu oku.**
 
+## Merkez asistan: Kuzey
+
+Şefika'nın kişisel asistanı **Kuzey** (`~/sefi-life`) merkezdedir; hayat + iş koordinasyonu onda. **Bir işi bitirip commit attıktan sonra**, `~/sefi-life/isler/uydu-raporlari.md`'nin "Gelen" bölümüne TEK satır rapor bırak:
+`YYYY-MM-DD · hypoxia_lab · ne yapıldı · commit-hash`
+Rapor işin kopyası değil işaretidir — kısa tut, detay burada kalsın. Kuzey bunu Şefika'nın gününe yansıtır; hiçbir iş kaybolmaz.
+
 ## Zorunlu okuma sırası
 
 1. [AGENTS.md](AGENTS.md) — skill hiyerarşisi ve devir kuralları
@@ -10,20 +16,23 @@ Bu repo hem Codex hem Claude Code ile çalışılmaktadır. **Çalışma kuralla
 
 Proje yönü [VIZYON.md](VIZYON.md), aşamalar [YOL_HARITASI.md](YOL_HARITASI.md), güncel çalışma temeli [LSTM_ONCESI_HAZIRLIK.md](LSTM_ONCESI_HAZIRLIK.md).
 
-## Güncel durum — 27 Temmuz 2026
+## Güncel durum — 31 Ağustos 2026
 
-**Aktif iş: kongre bildirisi.** Son tarih 31 Temmuz 2026. Çalışma dosyaları [bildiri/](bildiri/) altındadır.
+**Bildiri gönderildi** (TFBD 2026, sunum 7-10 Ekim). Süreç kaydı: [OTURUM_KAYDI_2026-07.md](OTURUM_KAYDI_2026-07.md).
+**Aktif iş: tez çerçevesi ve BAP başvuru metni.** Repo 29 Temmuz'dan beri durgundu.
 
-İki analiz hattı ayrılmıştır ve karıştırılmamalıdır:
+### 🔴 Tez çerçeve kararı — kanal ayrımı (31 Ağustos 2026)
 
-| | Hat A — Bildiri | Hat B — Tez/LSTM |
-|---|---|---|
-| Veri | `data/processed_files/` (faz özetleri) | `data/raw-data2/` (ham zaman serisi) |
-| Yöntem | Tekrarlı ölçüm karma modeli | Zaman serisi + basit modeller + LSTM |
-| n | akut 24, kronik 70 | ~72 sıçan, doğrulanacak |
-| Durum | ✅ analiz hazır, danışman onayı bekliyor | ⏸ Aşama 0 açık, Ağustos'ta başlar |
+Tezin ana sorusu **hangi farmakolojik blokajın hangi solunum kanalını değiştirdiğidir** — ritim (`f`) mi, amplitüd (`TVb`) mi. Fizyolojik omurga (MVb geçiş dinamiği + erken→geç tahmin) korunur; kanal ayrımı onun bir kademe altıdır ve **taşıyıcı bulgudur, destekleyici değil.**
 
-**Hat A, Hat B'yi beklemez.** Ham zaman ekseni sorunları bildiriyi geçersiz kılmaz.
+Bağlayıcı iki gerçek:
+
+1. **Kalibrasyon kapandı, olumsuz.** Kayıt bulunamayacak, danışman gerekli görmüyor. `_PI` katsayıları kalıcı olarak türetilmiş. → Gruplar arası **mutlak hacim karşılaştırması ana iddia olamaz.**
+2. **Temiz/kirli kanal ayrımı her sonuçta yazılır.** Düzeltme yalnız `MVb` ve `TVb`'ye uygulanmıştır; `f` ve `VCO2` hiçbir grupta düzeltilmemiştir (`src/build_from_raw.py`).
+
+**İddia sınırı:** kanal ayrışması çıktı düzeyinde raporlanır. "Frekans yolu etkilenmiştir" denebilir; "preBötC inhibe olmuştur" denemez.
+
+Tam metin: [VIZYON.md](VIZYON.md) § Kanal ayrımı — tezin nörobilim ekseni.
 
 ## Ortam
 
@@ -49,9 +58,14 @@ Ayrıntı: [bildiri/PROTOKOL.md](bildiri/PROTOKOL.md). Kullanıcıya sunarken **
 
 ## Arşiv
 
-PCA, KMeans, fenotip sınıflandırması, feature-tabanlı ANOVA/Tukey ve eski kongre belgeleri
-`archive/2026-07-27-pre-reset/` altına taşınmıştır. Bunlar ana hattın parçası **değildir**;
-VIZYON.md gereği tezin taşıyıcı kolonları olmayacaktır. Geri getirmeden önce gerekçe sor.
+Üç arşiv klasörü vardır ve hiçbiri ana hattın parçası **değildir**: `2026-07-27-pre-reset/`
+(PCA, KMeans, fenotip, feature-tabanlı ANOVA), `2026-07-29-eski-cerceve/` (bildirinin ilk
+çerçevesi) ve `2026-07-31/` (gönderim kaydı). Döküm: [archive/README.md](archive/README.md).
+Geri getirmeden önce gerekçe sor.
+
+⚠️ Arşivdeki fenotip çalışmasının **3 değil 4-5 kümesi** vardır ve "Adaptif/Stabil/Yıkıcı"
+adlandırması hiçbir çıktıda geçmez. Dışarıdaki belgeler (ör. eski BAP başvuru metni) bu üçlüyü
+"doğrulanmış" diye anıyorsa, dayanağı yoktur.
 
 ## Bilinen açık teknik konular (Hat B)
 

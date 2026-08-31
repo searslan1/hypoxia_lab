@@ -6,6 +6,8 @@
 >
 > Uygulama sırası ve karar kapıları: [YOL_HARITASI.md](YOL_HARITASI.md) — **kongre için LSTM öncesi fizyolojik analiz → tez için LSTM ve basit modellerle karşılaştırma → preklinik ve insan doğrulaması → klinik etki → koşullar oluşursa ürünleşme ve şirketleşme.**
 >
+> 🔴 **Tezin ana sorusu (31 Ağustos 2026):** farmakolojik blokaj ventilasyonu **hangi kanaldan** değiştiriyor — ritim (`f`) mi, amplitüd (`TVb`) mi? Kanal ayrımı taşıyıcı bulgudur. `f` ve `VCO2` kalibrasyon düzeltmesi görmemiş temiz kanallardır; `MVb` ve `TVb` düzeltilmiştir ve kalibrasyon kaydı bulunamayacaktır. Ayrıntı: [VIZYON.md](VIZYON.md) § Kanal ayrımı.
+>
 > Şu anki çalışma alanı ve tamamlanma ölçütleri: [LSTM_ONCESI_HAZIRLIK.md](LSTM_ONCESI_HAZIRLIK.md). Bu aşama yalnızca kongreye değil, güvenilir LSTM veri setine ve hedef tanımına hazırlanır.
 >
 > Projeye özel çalışma personası: [Baş Translasyonel Bilim Ortağı](.agents/skills/translational-respiratory-science-partner/SKILL.md). Repo içindeki esaslı kararlar bu tek kök bilimsel direktör tarafından yönetilir.

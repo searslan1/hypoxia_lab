@@ -22,6 +22,8 @@ Görüşmedeki biyolojik protokol korunurken, istatistiksel yöntem bağımsız 
 
 Kronik hipoksi sonrası gaz geçişlerinde ventilatuvar yanıt zaman içinde nasıl oluşur ve farmakolojik müdahaleler bu yanıtın büyüklüğünü, bileşenlerini ve dinamiğini nasıl değiştirir?
 
+**Kanal alt sorusu (31 Ağustos 2026'da taşıyıcı bulguya terfi etti):** Bu değişim ritim kanalından mı (`f`) yoksa amplitüd kanalından mı (`TVb`) geçiyor, ve ajanlar bu bakımdan birbirinden ayrışıyor mu? `f` kalibrasyon düzeltmesi görmemiş temiz kanaldır. Ayrıntı: [VIZYON.md](VIZYON.md) § Kanal ayrımı.
+
 ### Tahmine hazırlayan soru
 
 Gaz geçişinden sonraki erken solunum dinamiği, aynı sıçanın geç dönem kararlı dakika ventilasyonu hakkında bilgi taşır mı?
@@ -70,7 +72,7 @@ Bu sorun çözülmeden zaman dinamiği ve LSTM sonucu üretilemez.
 - Bazı özelliklerin biyolojik anlamı ve doğrulaması yeterince güçlü değildir.
 - Fenotip kümeleri bağımsız biyolojik gerçeklik gibi yorumlanmamalıdır.
 
-Ana hat `MVb`; onu açıklayan `f` ve `TVb`; metabolik kontrol olarak `VCO2`; zaman dinamiği için sınırlı ve önceden belirlenmiş ölçütler olacaktır.
+Ana hat `MVb`; **kanal ayrımını taşıyan `f` ve `TVb`**; metabolik kontrol olarak `VCO2`; zaman dinamiği için sınırlı ve önceden belirlenmiş ölçütler olacaktır. Kanal ayrımı türetilmiş bir `Feature_*` değildir — doğrudan ölçülen iki kanalın karşılaştırılmasıdır, bu yüzden yukarıdaki uyarının kapsamına girmez.
 
 ### 7. Mevcut bazı istatistikler deney tasarımını tam korumuyor
 
@@ -156,7 +158,8 @@ Her sayısal farkın kaynağı açıklanmalı; açıklanamayan eski özet ana an
 - Faz özetleri için karma model kurmak.
 - Zaman dinamiği için az sayıda yorumlanabilir ölçüt çıkarmak.
 - Grup etkisini büyüklük ve güven aralığıyla raporlamak.
-- `f` ve `TVb` ile ventilatuvar stratejiyi, `VCO2` ile metabolik katkıyı açıklamak.
+- **Kanal ayrımını ana sonuç olarak kurmak:** `f` ve `TVb` değişimlerini her ajan için ayrı raporlamak, hangi ajanın hangi kanaldan etki ettiğini tabloya dökmek. `VCO2` ile metabolik katkıyı ayırmak.
+- Her sonucun temiz kanala mı (`f`, `VCO2`) yoksa düzeltilmiş kanala mı (`TVb`, `MVb`) dayandığını yazmak; düzeltilmiş kanala dayanan sonuçları katsayısız hâliyle de vermek.
 - Duyarlılık analizlerini ana sonuçtan ayırmak.
 
 **Teslim ölçütü**

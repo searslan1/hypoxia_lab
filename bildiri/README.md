@@ -3,70 +3,40 @@
 **Kongre:** 7–10 Ekim 2026, Malatya
 **Özet son tarihi:** 31 Temmuz 2026
 **Kategori:** Solunum Sistemi Fizyolojisi
-**Durum:** 🟡 Taslak v2 (danışman çerçevesi) — onay bekliyor
+**Durum:** Gönderime hazır — 🟡 alanlar danışman onayı bekliyor
 
 ---
 
-## Görüşme için okuma sırası
+## Çerçeve — neden böyle yazıldı
 
-1. **[ANLATIM.md](ANLATIM.md)** ← kendi cümlelerinizle kurulmuş konuşma metni. Görüşmeden hemen önce bunu okuyun.
-2. **[DANISMAN_SORULARI.md](DANISMAN_SORULARI.md)** ← görüşmede elinizde bu olsun.
-3. [SUNUM_METNI.md](SUNUM_METNI.md) — daha ayrıntılı versiyon, hocanızın literatürüyle bağlantılar
-3. [SEKIL_1_VAH.png](SEKIL_1_VAH.png) — ana bulgu grafiği
-4. [OZET_TR.md](OZET_TR.md) — Türkçe özet
-5. [BULGULAR.md](BULGULAR.md) — soru gelirse tam sayı tablosu
+Veride bir ölçüm-durumu sorunu var: ölçümlerin bir kısmı filtre tıkanması öncesinde,
+bir kısmı sonrasında alınmış. **Cihaz durumu, aranan ilaç etkisiyle aynı büyüklükte
+fark üretiyor** (25 puan vs 29 puan). Kanıtlar: [KALIBRASYON_NOTU.md](KALIBRASYON_NOTU.md)
 
-### Şekli anlatma sırası
+Bu nedenle özet **gruplar arası farmakolojik iddia içermiyor**. Yalnızca her iki cihaz
+durumunda da aynı yönde gözlenen, kalibrasyondan bağımsız bir örüntüyü bildiriyor ve
+soruyu açık bırakıyor.
 
-| Panel | Söyleyeceğiniz |
-|---|---|
-| **A** | "Sol tarafta ikisi de normal havada, kronik grup akuttan yüksek — VAH bu. Sağda akut yüksek çünkü ilk hipoksi şoku, kronik hayvan adapte olmuş." |
-| **B** | "Burada her grup kendi baseline'ıyla kıyaslanıyor. Sıfırın üstü artış, altı azalma. Kontrol ve DMSO yukarı; SB, ketanserin, ibuprofen aşağı. Körelmenin ötesinde — yanıt yön değiştirmiş." |
-
-**İstradefylline sorulursa:** "Hocam o grupta faz-özel kalibrasyon var — nHVR katsayısı baseline'ın 1,44 katı. Bu, grubun artışını %16'dan %58'e taşıyor. Katsayının kaynağını netleştirene kadar bulguya almadım."
+**Kabul edilirse sunumda aynı sınır korunur.** Sunum, bulguyu ve devam eden doğrulama
+çalışmasını birlikte anlatır.
 
 ---
 
-## Analiz çerçevesi — danışman görüşmesi esas alındı
+## Bildirilen bulgu
 
-VAH, akut kontrol ile kronik kontrolün **eşleşen gaz koşullarında** karşılaştırılmasıyla gösterilir. Baseline'lar gruplar arası karşılaştırmada kullanılmaz.
+> Kronik hipoksiden normoksiye geçişte dakika ventilasyonu **69 hayvanın 64'ünde azaldı**
+> (ortalama −%20,4; p<0,001). Örüntü altı grupta da aynı yönde ve iki farklı ölçüm
+> oturumunda da tutarlı.
 
-| Katman | Karşılaştırma | Yöntem |
-|---|---|---|
-| 1 | Akut kontrol ↔ kronik kontrol | Welch t + Hedges' g |
-| 2 | İlaç grupları ↔ CSH-CON (aynı faz) | Welch t + Hedges' g |
-| 3 | Her grup kendi baseline'ına göre | Karma model |
+Bu, klasik ventilatuvar aklimatizasyon beklentisinin **tersi**. Özet bunu bir soru
+olarak sunuyor, açıklama iddia etmiyor.
 
-Katman 1–2 danışmanın çerçevesi; katman 3 yanıtın yönünü (körelme mi, tersine dönme mi) göstermek için eklendi.
+### Neden bu bulgu kalibrasyondan bağımsız?
 
----
+Ölçüt: her hayvanın **kendi bazaline göre yüzde değişimi**. Cihaz kazancı ne olursa
+olsun, aynı katsayı hem paya hem paydaya uygulanır ve oran değişmez.
 
-## Ana bulgular
-
-**1. VAH oluştu.** Normoksik koşulda (%21 O₂) kronik kontrol, akut kontrolden anlamlı yüksek: 3882,2 vs 3075,8 ml·dk⁻¹·100g⁻¹ (g=1,16; p=0,008). Tidal hacim de aynı yönde (p=0,046).
-
-**2. Üç grupta yanıt ters döndü.** Kontrol ve DMSO'da normoksik geçişte ventilasyon artarken (+%16,7 / +%26,5), SB-269970, ketanserin ve ibuprofen'de azaldı (−%27,2 / −%32,1 / −%27,7; tümü p<0,001). Körelmenin ötesinde.
-
-**3. Değişim tidal hacim üzerinden.** Frekansta karşılık gelen değişim yok.
-
-**4. VCO2'de fark yok** → etki metabolik değil.
-
----
-
-## ⚠️ Kalibrasyon durumu (28 Temmuz)
-
-| Grup | MVb | TVb |
-|---|---|---|
-| CON, DMSO, CSH-CON, CSH-DMSO | ×2,238 | ×2,167 |
-| CSH-IST ilk 8 hayvan | faz-özel (2,238 / **3,230** / 2,534) | faz-özel |
-| CSH-SB, CSH-KET, CSH-IBU | **yok** | **yok** |
-
-**Sonuçları:**
-
-- ✅ **Panel A güvenli** — akut ve kronik kontrolün ikisi de aynı katsayıyla düzeltildi
-- ✅ **Panel B güvenli** (5 grup) — düz katsayı oranı değiştirmez; SB/KET/IBU zaten dokunulmadı
-- ❌ **Gruplar arası mutlak düzey paneli çıkarıldı** — CSH-CON düzeltilip SB/KET/IBU düzeltilmediği için etki büyüklükleri yapay olarak g=−6'ya çıkıyor
-- ⚠️ **İstradefylline bildiriden çıkarıldı** — faz-özel katsayı grup içi artışı +%16'dan +%58'e taşıyor
+Doğrulama: örüntü hem tıkalı hem temiz filtre oturumlarında aynı yönde.
 
 ---
 
@@ -74,47 +44,57 @@ Katman 1–2 danışmanın çerçevesi; katman 3 yanıtın yönünü (körelme m
 
 | Dosya | İçerik |
 |---|---|
-| [OZET_TR.md](OZET_TR.md) | Türkçe özet, 295/300 kelime |
+| **[HOCAYA_ANLATIM.md](HOCAYA_ANLATIM.md)** | **Danışmana anlatım — sade dil, görüşmede bunu kullanın** |
+| [OZET_TR.md](OZET_TR.md) | Türkçe özet, 232/300 kelime |
 | [ABSTRACT_EN.md](ABSTRACT_EN.md) | İngilizce özet |
-| [DANISMAN_SORULARI.md](DANISMAN_SORULARI.md) | Öngörü karşılaştırması + 14 soru + 6 karar |
-| [PROTOKOL.md](PROTOKOL.md) | Grant / transkript / repo karşılaştırması, faz eşlemesi |
-| [BULGULAR.md](BULGULAR.md) | Üç katmanın tam sayı tabloları |
-| [SEKIL_1_VAH.png](SEKIL_1_VAH.png) | Panel A: VAH kanıtı · Panel B: körelme · Panel C: yanıtın yönü |
-| [make_figure_vah.py](make_figure_vah.py) | Şekli yeniden üretir |
+| [SEKIL_1.png](SEKIL_1.png) | Grup bazında % değişim, bireysel hayvanlar + oturum rengi |
+| [make_figure.py](make_figure.py) | Şekli yeniden üretir |
+| [KALIBRASYON_NOTU.md](KALIBRASYON_NOTU.md) | Ölçüm sorununun kanıt dosyası |
+| [PROTOKOL.md](PROTOKOL.md) | Grant / transkript / repo karşılaştırması |
+| [DANISMAN_SORULARI.md](DANISMAN_SORULARI.md) | Açık sorular |
 
 ---
 
-## Tartışılacak iki nokta
+## Gönderimden önce
 
-**Kalibrasyon katsayıları.** SB, ketanserin ve ibuprofen için katsayı verilmedi; kontrol ise ×2,238 ile düzeltildi. Bu, gruplar arası mutlak karşılaştırmayı geçersiz kılıyor (g=−6). Ayrıca istradefyllinde faz-özel katsayı (nHVR 3,230 vs baseline 2,238) grubun artışını %16'dan %58'e taşıyor. İkisi de görüşmede netleşmeli — bkz. [DANISMAN_SORULARI.md](DANISMAN_SORULARI.md) B0.
-
-**Körelme mi, tersine dönme mi?** Hocanız "blant" bekliyordu; veri daha güçlüsünü gösteriyor. Öne çıkarma derecesi kararlaştırılacak.
+- [ ] Etik kurul onay numarası
+- [ ] Yazar sırası ve kurumlar
+- [ ] Proje desteği bilgisi
+- [ ] **Bu verilerin daha önce yayımlanmadığının teyidi** (TFBD kuralı)
+- [ ] Kongre kaydı (sunacak yazar için zorunlu)
 
 ---
 
-## Kalan iş
+## Danışmana anlatım
 
-- [ ] **28 Tem** — Danışman görüşmesi
-- [ ] **29–30 Tem** — Yöntem/n kesinleştirme, gerekirse İST duyarlılık analizi
-- [ ] **29–30 Tem** — Kongre kaydı (sunacak yazar için zorunlu)
-- [ ] **31 Tem** — Gönderim
+> "Hocam, gruplar arası ilaç karşılaştırmasını bu veriyle yapamıyorum — ölçümlerin
+> bir kısmı filtre değişiminden önce, bir kısmı sonra alınmış ve cihaz durumu ilaç
+> etkisi kadar fark üretiyor. İstradefylline grubunda bunu doğrudan görebiliyoruz:
+> ilk 8 hayvan +%21, son 4 hayvan −%3,9, aradaki fark 25 puan. Ketanserin ile kontrol
+> arasındaki fark ise 29 puan.
+>
+> Bu yüzden özeti, her iki durumda da aynı yönde çıkan tek bulgu üzerine kurdum:
+> normoksiye geçişte ventilasyon 69 hayvanın 64'ünde azalıyor. Bunu bir soru olarak
+> sunuyorum, açıklama iddia etmiyorum. Kalibrasyon kaydına bakınca tez için tekrar
+> değerlendiririz."
+
+---
+
+## Sonraki adım (tez için)
+
+Laboratuvarda kalibrasyon kaydına bakılacak:
+
+1. Filtre değişimi öncesi ve sonrası kalibrasyon değerleri
+2. Çok noktalı mı (0,2 / 0,5 / 1,0 ml)? → doğrusallık test edilebilir
+3. Grupların ölçüm tarihleri
+
+Kayıt çok noktalıysa gruplar arası karşılaştırma kurtarılabilir.
 
 ---
 
 ## Yeniden üretim
 
 ```bash
-.venv/bin/python run_vah_analysis.py           # üç katman → outputs/vah_*.csv
-.venv/bin/python bildiri/make_figure_vah.py    # Şekil 1
-.venv/bin/python -m pytest tests/ -q           # 17 test
+.venv/bin/python -m src.build_from_raw     # ham veriden analiz seti
+.venv/bin/python bildiri/make_figure.py    # Şekil 1
 ```
-
----
-
-## Bu bildiride yapılmayanlar
-
-- LSTM / yapay zekâ yok → teze kalıyor
-- Fenotip, PCA, kümeleme yok → arşivlendi
-- Mekanizma dili yok ("vazgeçilmezdir" denmiyor)
-- Akut–kronik **baseline** karşılaştırması yok → farklı gaz koşulları
-- Ham zaman serisi analizi yok → Ağustos

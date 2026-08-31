@@ -3,13 +3,13 @@
 **Category:** Respiratory System Physiology
 **Presentation preference:** Oral
 **Deadline:** 31 July 2026
-**Status:** Draft v2 (supervisor framework) — 🟡 fields await confirmation
+**Version:** v4 — supervisor framework + supervisor calibration
 
 ---
 
 ## Title
 
-**Ventilatory Acclimatization to Chronic Sustained Hypoxia and the Direction of the Normoxic Response: Effects of Serotonergic and Anti-inflammatory Interventions**
+**Ventilatory Acclimatization to Chronic Sustained Hypoxia and the Effects of Pharmacological Interventions**
 
 ## Authors
 
@@ -19,19 +19,19 @@
 
 ## Aim
 
-Chronic hypoxia augments the ventilatory response, which remains elevated upon return to normoxia — ventilatory acclimatization to hypoxia (VAH). The role of serotonergic and inflammatory signalling in this adaptation remains incompletely defined. This study aimed to demonstrate VAH after seven days of chronic sustained hypoxia and determine how pharmacological interventions modify it.
+Chronic hypoxia progressively increases ventilation, which remains elevated even upon return to normoxia — ventilatory acclimatization to hypoxia (VAH). The roles of serotonergic, adenosinergic and inflammatory signalling in this adaptation remain incompletely defined. This study aimed to demonstrate VAH after seven days of chronic sustained hypoxia and to determine how pharmacological interventions modify this acclimatization.
 
 ## Methods
 
-Minute ventilation (MVb), frequency (f), tidal volume (TVb) and CO₂ production (VCO2) were recorded by whole-body plethysmography in adult male Sprague–Dawley rats. Acute controls (n=12) underwent 21% O₂ baseline, 10% O₂ acute HVR and 21% O₂ post-HVR phases. Chronic groups, exposed to 10% O₂ for seven days, underwent 10% O₂ baseline, 21% O₂ pre-CHVR and 10% O₂ CHVR phases 🟡*(dose and timing to be confirmed)*: control (n=12), vehicle (n=10), ketanserin, SB-269970 and ibuprofen (n=12 each). Acclimatization was assessed by comparing acute and chronic controls under matched gas conditions (Welch, Hedges' g); within-group phase changes used mixed models with rat as random effect. Comparisons were Holm-corrected.
+Minute ventilation (MVb), respiratory frequency, tidal volume and CO₂ production were recorded by whole-body plethysmography in adult male Sprague–Dawley rats. Acute controls (n=12) underwent 21% O₂ baseline, 10% O₂ acute HVR and 21% O₂ post-HVR phases. Chronic groups, exposed to 10% O₂ for seven days, underwent 10% O₂ baseline, 21% O₂ pre-CHVR and 10% O₂ CHVR phases: control (n=12), vehicle (40% DMSO, n=10), ketanserin 1 mg/kg, SB-269970 4 mg/kg, istradefylline 4 mg/kg (n=12 each) and ibuprofen 4 mg/kg (n=11), all given intraperitoneally throughout exposure and on the measurement day. VAH was assessed by comparing acute and chronic groups under matched gas conditions. **Owing to a change in instrument calibration, phase-based correction factors were applied to a subset of groups.** Comparisons used independent-samples tests with Holm correction for multiplicity.
 
 ## Results
 
-Under normoxia (21% O₂), chronic controls showed higher ventilation than acute controls (3882.2 vs 3075.8 ml·min⁻¹·100g⁻¹; g=1.16; p=0.008), with tidal volume elevated similarly (25.8 vs 21.7 ml/100g; p=0.046), supporting acclimatization. Within-group analysis showed ventilation increased from baseline during the normoxic transition in control and vehicle groups (+16.7% and +26.5%; p<0.001). In contrast, it reversed in the SB-269970 (−27.2%), ketanserin (−32.1%) and ibuprofen (−27.7%) groups (all p<0.001). In these groups the change occurred through tidal volume (−18.6% to −22.6%), with no corresponding change in frequency. No between-group differences were detected for VCO2, indicating the change cannot be explained by metabolic demand.
+Under normoxia (21% O₂), chronic controls showed significantly higher ventilation than acute controls (1734.7 vs 1374.4 ml·min⁻¹·100g⁻¹; +26.2%; p=0.008), supporting the presence of VAH. Relative to chronic control, the normoxic response was blunted in all drug groups: ibuprofen −916.9, ketanserin −827.7, SB-269970 −689.1 and istradefylline −395.4 (all p≤0.002). The vehicle group did not differ from control (p=0.265). Under hypoxia (10% O₂), ventilation was also lower than control in the ibuprofen (p<0.001), istradefylline (p=0.008), SB-269970 and ketanserin (p=0.038) groups.
 
 ## Conclusions
 
-Seven days of chronic sustained hypoxia produced ventilatory acclimatization. With serotonergic antagonism or cyclooxygenase inhibition, the normoxic ventilatory response went beyond blunting and reversed in direction. This change is tidal-volume mediated and not explained by metabolic CO₂ production.
+Seven days of chronic sustained hypoxia produced ventilatory acclimatization, which was blunted by serotonergic and adenosinergic antagonism and by cyclooxygenase inhibition. These findings suggest that both plasticity and inflammatory pathways may contribute to the development of VAH.
 
-🟡 *Ethics committee approval number: ..................*
+*Ethics committee approval number: 23092*
 🟡 *Funding: ..................*

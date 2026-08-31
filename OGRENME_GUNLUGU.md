@@ -27,7 +27,9 @@ Bu, öğretim seviyesinin çıkış noktasıdır. Günlük büyüdükçe bu resi
 
 | Tarih | Kavram | Şefika nasıl özetledi | Düzey | Sonraki |
 |---|---|---|---|---|
-| _(ilk kayıt buraya)_ | | | | |
+| 29 Tem 2026 | **Kalibrasyon katsayısı ne yapar, ne yapamaz** | "Filtre tıkanıyor, değiştiriliyor, yeniden kalibre edilince kalan hayvanlar farklı çıkıyor; farkı kapatmak için diğerlerini bir oranla çarpıyoruz." + faz-özel katsayı için: **"aslında verileri değiştirmek oluyor bu"** | anlıyor | Aynı mantığı başka bir düzeltme önerisine kendi başına uygulayabilmesi |
+| 29 Tem 2026 | **VAH ile HVR farkı** | Sorusu: "VAH'ın tanımı bu değil mi aslında?" → ayrım açıldıktan sonra: VAH = seviyenin yükselmesi, HVR = oksijen düşünce yapılan sıçramanın büyüklüğü | anlıyor | İkisini bir grafikte ayırt edebilmesi |
+| 29 Tem 2026 | **Uyaran aynı değilse yanıt karşılaştırılamaz** | **"Kronik hayvan bu duruma uyum sağlamış, çünkü normali gibi geliyor artık"** — kendisi buldu; akut için hipoksi tehdit, kronik için eve dönüş. Bu yüzden zayıf yanıt "körelme" değil olabilir. | kendi başına kullanabiliyor | Bildiri yorumunda bu sınırın korunması |
 
 ---
 

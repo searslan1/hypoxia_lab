@@ -30,6 +30,10 @@ Ana açıklayıcı soru:
 
 > Kronik hipoksi sonrası gaz geçişlerinde ventilatuvar yanıt zaman içinde nasıl oluşur ve farmakolojik müdahaleler yanıtın büyüklüğünü, bileşenlerini ve dinamiğini nasıl değiştirir?
 
+Ana kanal sorusu (31 Ağustos 2026'da taşıyıcı bulguya terfi etti):
+
+> Bu etki hangi kanaldan geçiyor — ritim (`f`) mi, amplitüd (`TVb`) mi; ve ajanlar bu bakımdan birbirinden ayrışıyor mu?
+
 Ana tahmin sorusu:
 
 > Gaz geçişinden sonraki erken çok değişkenli solunum örüntüsü, görülmemiş bir sıçanın geç dönem kararlı MVb yanıtını tahmin edebilir mi?
@@ -44,6 +48,7 @@ Ana tahmin sorusu:
 - Uygulanan doz, zamanlama, faz süresi, gaz yüzdesi ve yayımlanmış veri çakışması danışmanla kesinleştirilmelidir.
 - Danışmanın araştırma hattı kronik hipoksi, VAH/HVR, solunum nöral plastisitesi, serotonin/adenozin ve inflamasyon/glia eksenlerini kapsar.
 - Repo yalnızca fizyoloji verisi içeriyorsa moleküler veya nöroinflamatuvar mekanizma doğrudan kanıtlanmış sayılmaz.
+- Kanal ayrımı bu sınırı ihlal etmez: ayrışma **çıktı düzeyinde** raporlanır. "Frekans yolu etkilenmiştir" yazılabilir; "preBötC inhibe olmuştur" yazılamaz. Devre adları hipotez kurmak için kullanılır, sonuç beyan etmek için değil.
 
 ## 4. Veri ve mevcut riskler
 
@@ -54,13 +59,14 @@ Ana tahmin sorusu:
 - Ham dosyalarda çoğu kronik grup için 12 kayıt görünürken eski işlenmiş özetlerde bazı n değerleri düşüktür. `CSH_DMSO` ve IBU eksikliği uzlaştırılmalıdır.
 - Faz sınırı, gazın kabine ulaşma gecikmesi, artefakt ve dışlama kuralları henüz kilitli değildir.
 - Bağımsız deney birimi sıçandır; zaman penceresi veri çoğaltma yöntemi değil, aynı sıçan içindeki gözlem temsilidir.
+- 🔴 **Temiz/kirli kanal (31 Ağustos 2026, kapandı):** kalibrasyon düzeltmesi yalnız `MVb` ve `TVb`'ye, yalnız bazı gruplara uygulanmıştır (`src/build_from_raw.py`); `f` ve `VCO2` hiç düzeltilmemiştir. Katsayılar cihaz kaydından değil türetilmiştir ve **kayıt bulunamayacaktır** (danışman beyanı). Sonuç: gruplar arası mutlak hacim karşılaştırması ana iddia olarak kullanılmaz; her sonuçta hangi kanala dayanıldığı yazılır; düzeltilmiş kanala dayanan birincil sonuçlar katsayısız hâliyle de verilir.
 
 ## 5. Analiz hiyerarşisi
 
 1. Birincil sonuç: dakika ventilasyonu (`MVb`)
-2. Açıklayıcı bileşenler: solunum frekansı (`f`) ve tidal hacim (`TVb`)
+2. **Taşıyıcı bulgu — kanal ayrımı:** solunum frekansı (`f`) ve tidal hacim (`TVb`), her ajan için ayrı raporlanır. Destekleyici değil, ana bulgunun parçası.
 3. Metabolik destek/kontrol: `VCO2`
-4. Sınırlı dinamik ölçütler: erken eğim, tepe/dip, zaman-to-peak veya kararlılaşma, geç ortalama, AUC
+4. Sınırlı dinamik ölçütler: erken eğim, tepe/dip, zaman-to-peak veya kararlılaşma, geç ortalama, AUC. Kazanç ile kinetik ayrı raporlanır.
 
 Faz analizinde sıçan içi tekrarı koruyan karma model kullan. Önceden belirlenmiş kontrast, etki büyüklüğü, güven aralığı ve çoklu test düzeltmesi raporla.
 

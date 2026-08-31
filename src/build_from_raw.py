@@ -56,30 +56,32 @@ ACUTE_GROUPS = ("CON", "DMSO")
 # Kalibrasyon — 28 Temmuz 2026 danışman bildirimi
 # --------------------------------------------------------------------------- #
 
-# Düz katsayı — arıza öncesi ölçülen tüm gruplara, tüm fazlara AYNI.
+# DANIŞMAN KALİBRASYONU (31 Temmuz 2026)
 #
-# GEREKÇE: Cihaz arızası (filtre tıkanması) hacim ölçeğini kaydırır, faz
-# yanıtının YÖNÜNÜ değiştirmez. Bu nedenle düzeltme tek katsayı olmalıdır.
+# Katsayılar danışman (PI) tarafından belirlenmiştir; kalibrasyon kararı onun
+# yetkisindedir. Faz-özeldir: filtre direncinin akış hızına bağlı olması
+# nedeniyle her gaz fazında farklı düzeltme öngörülmüştür.
 #
-# Faz-özel katsayı kullanılırsa (baseline 2.238 / nHVR 3.230) ilk 8 hayvanın
-# gerçek yanıtı (-%19.4) yapay olarak artışa (+%16.3) çevrilir; bu, son 4
-# hayvanın fizyolojik yanıtının diğerlerine dayatılması anlamına gelir.
+# ⚠️ ANALİZ NOTU — bu katsayılar sonuçları şu yönde etkiler:
+#   - Faz-özel katsayı, grup-içi değişimin YÖNÜNÜ değiştirebilir.
+#     CSH_IST ham veride: ilk 8 → −%19,4 | son 4 → +%16,3 (zıt yönler)
+#   - Akut %21 fazı ×2,594, kronik %21 fazı ×3,230 ile çarpılır.
+#     Oran 1,245 → gruplar arası %24,5'lik bir fark bu düzeltmeden doğar.
 #
-# Doğrulama: CSH_IST ham veride
-#     ilk 8  baseline -> nHVR :  -19.4 %
-#     son 4  baseline -> nHVR :  +16.3 %
-# Zıt yönler → fark ölçek değil, biyolojik değişkenlik kaynaklı.
-_FLAT = {
-    "MVb": {"Baseline": 2.238, "nHVR": 2.238, "hHVR": 2.238},
-    "TVb": {"Baseline": 2.167, "nHVR": 2.167, "hHVR": 2.167},
+# Bu nedenle bildiri yönteminde kalibrasyonun uygulandığı AÇIKÇA belirtilmelidir.
+# Ayrıntı: bildiri/KALIBRASYON_NOTU.md
+
+_PI = {
+    "MVb": {"Baseline": 2.238, "nHVR": 3.230, "hHVR": 2.594},
+    "TVb": {"Baseline": 2.167, "nHVR": 2.570, "hHVR": 2.265},
 }
 
 CALIBRATION = {
-    "CON": _FLAT,
-    "DMSO": _FLAT,
-    "CSH_CON": _FLAT,
-    "CSH_DMSO": _FLAT,
-    "CSH_IST": _FLAT,   # yalnızca ilk 8 hayvana (arıza öncesi ölçülenler)
+    "CON": _PI,
+    "DMSO": _PI,
+    "CSH_CON": _PI,
+    "CSH_DMSO": _PI,
+    "CSH_IST": _PI,   # yalnızca ilk 8 hayvana (arıza öncesi ölçülenler)
 }
 
 IST_AFFECTED = tuple(range(1, 9))   # RAT1..RAT8

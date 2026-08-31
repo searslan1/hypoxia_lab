@@ -32,6 +32,16 @@ Bu üç aşama birbirinden kopuk projeler değildir:
 
 Her sıçanın hangi gruba ait olduğu, hangi fazlarda ölçüldüğü, analizde neden bulunduğu/dışlandığı ve zaman ekseninin doğru okunduğu yeniden üretilebilir biçimde gösterilebilmelidir.
 
+### Kalibrasyon — kapandı (31 Ağustos 2026)
+
+Cihaz kalibrasyon kaydının **bulunamayacağı ve gerekli görülmediği** danışman tarafından bildirilmiştir. `_PI` katsayıları kalıcı olarak türetilmiş değerlerdir. Bu aşamanın "kalibrasyon kaydını bul" maddesi olumsuz kapanmıştır; yerine geçen kural:
+
+- Düzeltme uygulanan kanallar (`MVb`, `TVb`) ile uygulanmayan kanallar (`f`, `VCO2`) her sonuçta ayırt edilir.
+- Gruplar arası **mutlak hacim** karşılaştırması ana iddia olarak kullanılmaz.
+- Birincil sonuçlar katsayılı ve katsayısız olarak, duyarlılık analiziyle birlikte raporlanır.
+
+Ayrıntı: [VIZYON.md](VIZYON.md) § Kanal ayrımı.
+
 ### Karar kapısı
 
 Bu aşama tamamlanmadan kongre sonucu, LSTM veri penceresi veya klinik yorum kesinleştirilmez.
@@ -48,14 +58,14 @@ Bu aşama yalnızca kongre hazırlığı değildir; hem kongre analizinin hem de
 
 ### Ana soru
 
-Kronik hipoksi sonrası normoksi/yeniden hipoksi geçişinde dakika ventilasyonu nasıl değişmektedir ve KET, SB, IST ve IBU müdahaleleri bu değişimi kontrol grubuna göre nasıl etkilemektedir?
+Kronik hipoksi sonrası normoksi/yeniden hipoksi geçişinde dakika ventilasyonu nasıl değişmektedir; KET, SB, IST ve IBU müdahaleleri bu değişimi kontrol grubuna göre nasıl etkilemektedir; **ve bu etki hangi kanaldan geçmektedir — ritim (`f`) mi, amplitüd (`TVb`) mi?**
 
 ### Analiz hiyerarşisi
 
 1. **Birincil sonuç:** dakika ventilasyonu (`MVb`)
-2. **Açıklayıcı bileşenler:** solunum frekansı (`f`) ve tidal hacim (`TVb`)
-3. **Destekleyici değişken:** `VCO2`
-4. **İkincil zaman dinamiği:** erken eğim, tepe/dip, kararlılaşma veya toparlanma süresi, geç dönem ortalaması ve AUC
+2. **Taşıyıcı bulgu — kanal ayrımı:** solunum frekansı (`f`) ve tidal hacim (`TVb`), ajan ajan ayrı raporlanır. `f` kalibrasyon düzeltmesinden etkilenmemiş temiz kanaldır ve ritim üretecine en yakın çıktıdır; `TVb` düzeltilmiş kanaldır.
+3. **Destekleyici değişken:** `VCO2` — temiz kanal; metabolik talep sabitken ventilasyon değişiyorsa değişim santraldir.
+4. **İkincil zaman dinamiği:** erken eğim, tepe/dip, kararlılaşma veya toparlanma süresi, geç dönem ortalaması ve AUC. Kazanç (yanıtın büyüklüğü) ile kinetik (yanıtın kurulma hızı) ayrı raporlanır.
 
 ### İstatistik
 
@@ -71,7 +81,7 @@ Kronik hipoksi sonrası normoksi/yeniden hipoksi geçişinde dakika ventilasyonu
 
 - Bir fizyolojik soru
 - Bir deneysel düzen
-- İki veya üç ana bulgu
+- İki veya üç ana bulgu (kanal ayrımı bunlardan biridir)
 - Sınırlı bir fizyolojik yorum
 - Açık yöntem ve sınırlılık beyanı
 - 10 dakikalık, yaklaşık 10 slaytlık sözlü sunum
@@ -93,6 +103,7 @@ Bir sıçanın gaz geçişinden sonraki erken dönem çok değişkenli solunum �
 - Erken gözlem penceresi/pencereleri fizyolojik gerekçeyle belirlenir.
 - Geç dönem hedef penceresi Aşama 1'deki kararlılaşma bulgularına göre tanımlanır.
 - Birincil hedef sürekli bir değer olur: geç dönem ortalama veya kararlı `MVb`.
+- **Kanal sorusu tahmin tarafında da sorulur:** erken *frekans* örüntüsü ile erken *hacim* örüntüsünün öngörü katkısı ayrı ayrı değerlendirilir. Erken ritim örüntüsü geç yanıtı öngörüyorsa, bu ritim üretecinin erken durumunun sonraki adaptasyonu bilgilendirdiği anlamına gelir — çıktı düzeyinde, devre iddiası olmadan.
 - Fenotip sınıflandırması zorunlu değildir.
 
 ### Model sırası
