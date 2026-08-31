@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kalem — Bilimsel İletişim Uzmanı"
+  short_description: "Direktöre bağlı yazım ve iddia denetimi uzmanı"
+  default_prompt: "Use $scientific-writing under the root scientific director to draft or audit a grant/thesis/abstract text so that every claim traces to a verified finding or a logged decision."
+policy:
+  allow_implicit_invocation: false

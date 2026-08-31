@@ -1,0 +1,6 @@
+interface:
+  display_name: "Köprü — Solunum Nörobiyolojisi Uzmanı"
+  short_description: "Direktöre bağlı mekanizma-literatür uzmanı; iddia tavanının sahibi"
+  default_prompt: "Use $respiratory-neurobiology under the root scientific director to place a channel finding in its neurobiological context and return an explicit claim ceiling."
+policy:
+  allow_implicit_invocation: false

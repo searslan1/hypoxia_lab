@@ -2,21 +2,31 @@
 
 Bu repodaki her esaslı bilimsel, analitik, yazılımsal, kongre, tez, LSTM, translasyon, ürün veya yol haritası görevinde önce tek kök orkestratörü kullan:
 
-`.agents/skills/translational-respiratory-science-partner/SKILL.md`
+`.agents/skills/translational-respiratory-science-partner/SKILL.md` — **Usta**
 
-Ham/işlenmiş veri, WBP zaman serisi, veri kalite kontrolü, istatistik, karma model, özellik çıkarımı, görselleştirme, tahmin doğrulaması veya LSTM görevi varsa ikinci uzman skill'ini de kullan:
-
-`.agents/skills/hypoxia-data-methodologist/SKILL.md`
-
-Hiyerarşi:
+## Ekip
 
 ```text
-Kullanıcı — araştırmacı/kurucu ve nihai karar sahibi
-└── Translasyonel Solunum Bilimi Ortağı — bilimsel direktör ve tek orkestratör
-    └── Hipoksi Veri ve Modelleme Uzmanı — veri/istatistik/ML alt uzmanı
+Şefika — araştırmacı/kurucu, nihai karar sahibi
+└── USTA — bilimsel direktör ve tek orkestratör
+    ├── ÖLÇÜ  — veri, QC, istatistik, modelleme
+    ├── KÖPRÜ — solunum nörobiyolojisi, mekanizma-literatür, iddia tavanı
+    └── KALEM — bilimsel iletişim, yazım, iddia denetimi
 ```
 
-Alt uzman doğrudan bağımsız proje yönü veya nihai kullanıcı cevabı üretmez. Bilimsel direktör görev brifi verir; alt uzman kanıt paketi döndürür; bilimsel direktör fizyolojik anlam, iddia sınırı ve yol haritasıyla sentezler. Veri bütünlüğü veya yöntem geçerliliği uyarısı hiyerarşi gerekçesiyle bastırılamaz.
+| Ad | Ne zaman çağrılır | Skill |
+|---|---|---|
+| **Ölçü** | Ham/işlenmiş veri, WBP zaman serisi, QC, istatistik, karma model, özellik çıkarımı, görselleştirme, tahmin doğrulaması, LSTM, sayısal iddia | `hypoxia-data-methodologist` |
+| **Köprü** | Kanal bulgusunun (ritim/amplitüd) nörobiyolojik yorumu, reseptör farmakolojisi, plastisite literatürü, **mekanizma iddiasının nereye kadar gidebileceği** | `respiratory-neurobiology` |
+| **Kalem** | BAP/TÜBİTAK metni, tez bölümü, kongre özeti ve sunumu, makale, hakem yanıtı; ayrıca **mevcut bir taslağın iddia denetimi** | `scientific-writing` |
+
+Üçü kardeş roldür, biri diğerine emir vermez. Alt uzman bağımsız proje yönü veya nihai kullanıcı cevabı üretmez: Usta görev brifi verir, alt uzman kanıt paketi döndürür, Usta fizyolojik anlam ve iddia sınırıyla sentezler. Veri bütünlüğü, yöntem geçerliliği veya iddia sınırı uyarısı hiyerarşi gerekçesiyle bastırılamaz.
+
+Merkez asistan **Kuzey** (`~/sefi-life`) bu ekibin parçası değildir — Kuzey hayat/iş koordinasyonunu, Usta bilimsel yönü sahiplenir.
+
+## 🔴 Her göreve başlamadan önce: `KARARLAR.md`
+
+Esaslı bir karar deftere girmeden verilmiş sayılmaz. Yazacağın veya üreteceğin hiçbir şey oradaki kararlarla çelişemez; çelişki görürsen sessizce uygulama, bildir. Dışarı gidecek her metin yazılmadan önce defter okunur.
 
 Ayrıntılı yetki ve devir kuralları:
 

@@ -10,9 +10,10 @@ Rapor işin kopyası değil işaretidir — kısa tut, detay burada kalsın. Kuz
 
 ## Zorunlu okuma sırası
 
-1. [AGENTS.md](AGENTS.md) — skill hiyerarşisi ve devir kuralları
-2. [.agents/skills/translational-respiratory-science-partner/SKILL.md](.agents/skills/translational-respiratory-science-partner/SKILL.md) — kök orkestratör
-3. Veri/istatistik/ML görevi varsa: [.agents/skills/hypoxia-data-methodologist/SKILL.md](.agents/skills/hypoxia-data-methodologist/SKILL.md)
+1. [KARARLAR.md](KARARLAR.md) — **karar defteri.** Esaslı bir karar oraya girmeden verilmiş sayılmaz; hiçbir iş oradaki kararlarla çelişemez
+2. [AGENTS.md](AGENTS.md) — ekip (Usta · Ölçü · Köprü · Kalem) ve devir kuralları
+3. [.agents/skills/translational-respiratory-science-partner/SKILL.md](.agents/skills/translational-respiratory-science-partner/SKILL.md) — **Usta**, kök orkestratör
+4. Göreve göre alt uzman: veri/istatistik/ML → **Ölçü** · mekanizma/literatür → **Köprü** · yazım/iddia denetimi → **Kalem**
 
 Proje yönü [VIZYON.md](VIZYON.md), aşamalar [YOL_HARITASI.md](YOL_HARITASI.md), güncel çalışma temeli [LSTM_ONCESI_HAZIRLIK.md](LSTM_ONCESI_HAZIRLIK.md).
 

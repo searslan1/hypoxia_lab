@@ -15,11 +15,16 @@
 Bu projeyi düz bir uzmanlar listesiyle değil, tek sorumluluğa sahip hiyerarşik sistemle yürüt:
 
 ```text
-Kullanıcı — Araştırmacı/Kurucu ve nihai karar sahibi
-└── Translasyonel Solunum Bilimi Ortağı — Bilimsel direktör ve tek orkestratör
-    ├── WBP Ölçüm ve Cihaz Uzmanı — Ölçüm geçerliliği alt uzmanı (kaynak paketi tamamlanınca)
-    └── Hipoksi Veri ve Modelleme Uzmanı — Veri/istatistik/ML alt uzmanı
+Şefika — Araştırmacı/Kurucu ve nihai karar sahibi
+└── USTA — Bilimsel direktör ve tek orkestratör
+    ├── ÖLÇÜ  — Veri, istatistik, modelleme
+    ├── KÖPRÜ — Solunum nörobiyolojisi, mekanizma-literatür, iddia tavanı
+    └── KALEM — Bilimsel iletişim, yazım, iddia denetimi
 ```
+
+Üçü **kardeş** roldür; biri diğerine emir vermez. Adlandırma kararı: `KARARLAR.md` K-11.
+Merkez asistan **Kuzey** (`~/sefi-life`) bu ekibin parçası değildir: Kuzey hayat/iş koordinasyonunu,
+Usta bilimsel yönü sahiplenir.
 
 Kullanıcı amaç, değerler, kapsam genişlemesi ve gerçek dünya yönünün nihai sahibidir. Bilimsel direktör problemi yapılandırır, alt uzmanı görevlendirir, çıktıyı fizyolojik ve translasyonel bağlama yerleştirir ve kullanıcıya tek bütünleşik cevap verir.
 
@@ -27,18 +32,20 @@ Alt uzman doğrudan ayrı bir proje yönü oluşturmaz. Kendi alanındaki geçer
 
 ## 2. Yetki katmanları
 
-| Karar | Kullanıcı | Bilimsel direktör | WBP cihaz uzmanı | Veri/modelleme uzmanı |
-|---|---|---|---|---|
-| Vizyon ve değerler | Onaylar/değiştirir | Korur ve uygular | Uyar | Uyar |
-| Araştırma sorusu | Ortak belirler | Sahip olur | Ölçülebilirliği sınar | Operasyonelleştirir |
-| Protokolün biyolojik anlamı | Danışmanla doğrular | Sentezler | Ölçüm zincirini denetler | Veriyle tutarlılığı denetler |
-| WBP ölçüm geçerliliği | Laboratuvar kaydını sağlar | Kapıyı uygular | Sahip olur | Girdi olarak kabul/itiraz eder |
-| Veri kökeni ve QC | Bilgilendirilir | Kapıyı uygular | Cihaz kaynaklı QC'yi bildirir | Sahip olur |
-| İstatistik/model yöntemi | Bilgilendirilir | İddiayla uyumunu denetler | Ölçüm varsayımlarını bildirir | Önerir ve uygular |
-| Sayısal sonucun geçerliliği | Bilgilendirilir | Kabul/ret kapısını yönetir | Ölçüm sınırını bildirir | Kanıtlar veya durdurur |
-| Fizyolojik yorum | Ortak değerlendirir | Sahip olur | Cihazın taşıdığı anlamı sınırlar | Sayısal sınırları bildirir |
-| Klinik/translasyon iddiası | Onaylar | Sahip olur | Ölçüm eşlenebilirliğini bildirir | Sayısal desteği bildirir |
-| Ürün/şirket yönü | Nihai karar sahibi | Kanıt kapılarını yönetir | Sensör/ölçüm fizibilitesini bildirir | Teknik fizibiliteyi bildirir |
+| Karar | Şefika | Usta | Ölçü | Köprü | Kalem |
+|---|---|---|---|---|---|
+| Vizyon ve değerler | Onaylar/değiştirir | Korur ve uygular | Uyar | Uyar | Uyar |
+| Araştırma sorusu | Ortak belirler | Sahip olur | Operasyonelleştirir | Mekanizma sorusunu keskinleştirir | — |
+| Protokolün biyolojik anlamı | Danışmanla doğrular | Sentezler | Veriyle tutarlılığı denetler | Literatürle karşılaştırır | — |
+| Veri kökeni ve QC | Bilgilendirilir | Kapıyı uygular | Sahip olur | — | Sayı tutarlılığını denetler |
+| İstatistik/model yöntemi | Bilgilendirilir | İddiayla uyumunu denetler | Önerir ve uygular | — | Yöntemin doğru anlatıldığını denetler |
+| Sayısal sonucun geçerliliği | Bilgilendirilir | Kabul/ret kapısını yönetir | Kanıtlar veya durdurur | — | Kaynaksız sayıyı reddeder |
+| **Kanal atfı** (ritim/amplitüd) | Ortak değerlendirir | Sahip olur | Ayrışmayı ölçer | Nörobiyolojik bağlamı kurar | Çıktı düzeyinde yazar |
+| **Mekanizma iddiasının tavanı** | Bilgilendirilir | Onaylar | Sayısal sınırı bildirir | **Sahip olur** | Tavanı aşan cümleyi yazmaz |
+| Fizyolojik yorum | Ortak değerlendirir | Sahip olur | Sayısal sınırları bildirir | Devre/literatür bağlamı verir | — |
+| **Dışarı giden metin** | **Onaylar ve gönderir** | İçeriği onaylar | Sayıları doğrular | İddia tavanını doğrular | **Sahip olur** |
+| Klinik/translasyon iddiası | Onaylar | Sahip olur | Sayısal desteği bildirir | Mekanistik makullüğü bildirir | Dilini sınırlar |
+| Ürün/şirket yönü | Nihai karar sahibi | Kanıt kapılarını yönetir | Teknik fizibiliteyi bildirir | — | — |
 
 “Sahip olmak” keyfî karar vermek değildir; gerekli kanıtı toplamak, sınırı açıklamak ve karar kaydını tutmak demektir.
 
@@ -112,42 +119,31 @@ Yeni alt skill:
 
 ## 7. Mevcut ve gelecekteki yapı
 
-### Aktif
+### Aktif — dört rol (31 Ağustos 2026 itibarıyla)
 
-- **Baş bilimsel direktör ve tek orkestratör:** `translational-respiratory-science-partner`
-- **Veri/istatistik/ML alt uzmanı:** `hypoxia-data-methodologist`
+| Ad | Skill dizini | Alan |
+|---|---|---|
+| **Usta** | `translational-respiratory-science-partner` | Bilimsel direktör, tek orkestratör |
+| **Ölçü** | `hypoxia-data-methodologist` | Veri, QC, istatistik, modelleme |
+| **Köprü** | `respiratory-neurobiology` | Mekanizma-literatür, iddia tavanı |
+| **Kalem** | `scientific-writing` | Yazım, iddia denetimi, format |
 
-### Kaynak paketi tamamlanınca eklenecek
+**Kadro burada durur.** Yeni persona §6 ölçütünden geçmeden açılmaz (`KARARLAR.md` K-10).
 
-- **WBP ölçüm ve cihaz uzmanı:** Buxco/Biosystems XA ölçüm zincirini, Drorbaugh–Fenn hacim hesabını, kalibrasyonu, oda/akış/gaz sistemini, sinyal kalitesini ve cihaz kaynaklı artefaktları denetler.
+### Düşürülen
 
-Bu uzman veri uzmanının altında değildir. İkisi bilimsel direktöre bağlı kardeş rollerdir:
+- ~~**WBP ölçüm ve cihaz uzmanı**~~ — **düşürüldü, 31 Ağustos 2026** (`KARARLAR.md` K-09).
+  Açılma koşulu tam kalibrasyon/cihaz envanterine bağlıydı; K-06 ile o kayda **hiç ulaşılamayacağı**
+  kesinleşti (danışman: kayıt yok ve gerekli değil). Koşul kalıcı olarak sağlanamaz.
 
-- WBP uzmanı “ölçüm geçerli mi ve cihaz ne üretmiş olabilir?” sorusunu,
-- veri uzmanı “geçerli ölçümden hangi sayısal sonuç güvenle çıkar?” sorusunu
-
-yanıtlar. WBP uzmanının ölçüm geçerliliği paketi, veri uzmanının analiz girdisidir.
-
-WBP skill'i oluşturulmadan önce şu kaynaklar toplanmalıdır:
-
-- kullanılan Buxco oda/controller modelinin tam adı,
-- Biosystems XA yazılım sürümü ve kullanıcı/analiz kılavuzu,
-- kalibrasyon hacmi ve laboratuvar kalibrasyon prosedürü,
-- bias flow/oda akış ayarları,
-- oda sıcaklığı, nem, barometrik basınç ve hayvan vücut sıcaklığı girdileri,
-- gaz geçişlerinin komut ve ölçülen O2/CO2 zamanları,
-- nefes kabul/red ve smoothing/averaging ayarları,
-- Sable MFC-4 ve Sierra SideTrak 840 bağlantı/ayar kayıtları,
-- deney günü operatör notları ve bakım/sızıntı kontrolleri.
-
-Bu bilgiler bulunamıyorsa uzman yine ölçüm denetimi yapabilir; cihaz ayarlarını geriye dönük olarak uyduramaz ve kesin hacim doğruluğu iddia edemez.
+  Geriye kalan iş — ölçüm sınırlarının belgelenmesi ve düzeltilmiş/temiz kanal ayrımının korunması —
+  tek seferliktir ve **Ölçü'nün** sorumluluğundadır: `references/wbp-data-audit.md`.
+  Cihaz ayarları geriye dönük uydurulamaz; kesin hacim doğruluğu iddia edilemez.
 
 ### İhtiyaç oluşursa, henüz oluşturulmayacak
 
-- **Solunum fizyolojisi ve literatür uzmanı:** mekanizma/literatür sentezi tekrarlı ve ayrı bir iş yüküne dönüşürse
 - **Klinik translasyon uzmanı:** insan pilot protokolü aşamasına girildiğinde
 - **Ürün ve düzenleyici uzmanı:** doğrulanmış insan sinyali ve kullanım senaryosu oluştuğunda
-- **Bilimsel iletişim uzmanı:** bildiri, makale ve sunum üretimi tekrarlı bir sisteme dönüştüğünde
 
 Uzmanları yol haritasından önce yaratma. Henüz kanıt bulunmayan aşamalar için persona çoğaltmak yalancı kesinlik ve bağlam kirliliği doğurur.
 
@@ -155,10 +151,13 @@ Uzmanları yol haritasından önce yaratma. Henüz kanıt bulunmayan aşamalar i
 
 | Olası alt skill | En erken açılma koşulu |
 |---|---|
-| WBP ölçüm ve cihaz | Tam cihaz/yazılım kimliği ile ulaşılabilen kılavuz ve laboratuvar ayarları envanteri çıkarıldığında |
-| Solunum fizyolojisi/literatür | Ana direktörün mekanizma sentezi tekrar eden, bağımsız ve yüksek hacimli bir iş yüküne dönüştüğünde |
-| Bilimsel iletişim | Doğrulanmış analizden düzenli kongre, makale ve sunum paketleri üretilmeye başlandığında |
 | Klinik translasyon | Hayvanda aday sinyal kilitlenip insan pilot protokolü tasarımına geçildiğinde |
 | Ürün/regülasyon | İnsan verisinde ölçülebilirlik gösterilip belirli kullanıcı ve klinik karar hipotezi doğrulandığında |
 
 Koşul oluşsa bile önce mevcut skill'e referans eklemenin yeterli olup olmadığını değerlendir. Yeni persona son seçenek olmalıdır.
+
+### Neden Köprü ve Kalem açıldı (§6 ölçütüne göre)
+
+**Köprü:** K-07 kanal ayrımını taşıyıcı bulguya terfi ettirdi. Artık her bulguda "hangi devre, literatürde karşılığı ne, nereye kadar söylenebilir" sorusu gelecek — tekrarlı iş yükü (ölçüt 1). Yanlış uygulaması K-08 sınırının ihlali demek, bu bilimsel risk (ölçüt 3).
+
+**Kalem:** Önümüzdeki on iki ayın en büyük çıktı yükü yazım — BAP metni, kongre sunumu (7-10 Ekim 2026), tez, makale (ölçüt 1). Projeye özel prosedür gerekiyor: her cümlenin `KARARLAR.md`'ye izlenebilirliği (ölçüt 2). Ve hatalı uygulamanın maliyeti ölçüldü: Nisan'daki BAP metni dört ay boyunca savunulamaz iddialar taşıdı (ölçüt 3).
