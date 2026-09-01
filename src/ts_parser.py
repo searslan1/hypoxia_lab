@@ -73,6 +73,33 @@ def _time_to_seconds(t) -> float:
         return np.nan
 
 
+def _truncate_at_time_break(df: pd.DataFrame, sheet_name: str) -> pd.DataFrame:
+    """
+    Cut a sheet at the first backward jump in time.
+
+    A sheet holds one continuous recording, so time must increase throughout.
+    A backward jump means a second block was pasted below the first — in
+    CSH_CON_R1 the metabolic table sits under the respiratory one, and its
+    columns line up under the respiratory headers (CO2ref lands in MVb).
+    Without this cut the rows parse silently and look like real breaths.
+    """
+    valid = df["time_seconds"].dropna()
+    if len(valid) < 2:
+        return df
+
+    backward = valid.index[valid.diff().lt(0).fillna(False)]
+    if len(backward) == 0:
+        return df
+
+    # Cut after the last good row, so the blank rows and pasted header that sit
+    # between the two blocks go with the block they belong to.
+    first_bad = valid.index.get_loc(backward[0])
+    cut = df.index.get_loc(valid.index[first_bad - 1]) + 1
+    print(f"  WARN: {sheet_name}: time jumps backward at row {cut}; "
+          f"dropping {len(df) - cut} trailing rows")
+    return df.iloc[:cut]
+
+
 def _read_sheet(filepath: str, sheet_name: str) -> pd.DataFrame:
     """Read a single sheet, auto-detecting header row."""
     df_raw = pd.read_excel(filepath, sheet_name=sheet_name, header=None, engine="openpyxl")
@@ -92,6 +119,7 @@ def _read_sheet(filepath: str, sheet_name: str) -> pd.DataFrame:
     # Convert Time to seconds if present
     if "Time" in df.columns:
         df["time_seconds"] = df["Time"].apply(_time_to_seconds)
+        df = _truncate_at_time_break(df, sheet_name)
     else:
         df["time_seconds"] = np.nan
 

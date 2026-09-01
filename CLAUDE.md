@@ -38,7 +38,7 @@ Tam metin: [VIZYON.md](VIZYON.md) § Kanal ayrımı — tezin nörobilim ekseni.
 ## Ortam
 
 ```bash
-.venv/bin/python -m pytest tests/ -q      # 17 test geçmeli
+.venv/bin/python -m pytest tests/ -q      # 29 test geçmeli
 .venv/bin/python bildiri/make_figure.py   # Şekil 1
 ```
 
@@ -70,10 +70,18 @@ adlandırması hiçbir çıktıda geçmez. Dışarıdaki belgeler (ör. eski BAP
 
 ## Bilinen açık teknik konular (Hat B)
 
-Bunlar Ağustos'ta çözülecek, bildiriyi etkilemez:
+Bildiriyi etkilemez.
 
-- `src/ts_*` modülleri hiçbir yerden import edilmiyor, testleri yok
+**Kapandı — Aşama 0, 1 Eylül 2026:**
+
+- ✅ **n doğrulandı:** 6 grup × 12 sıçan = 72, eksik sayfa yok, örnekleme aralığı 72/72'de 2 sn.
+- ✅ **t=0 hizası doğrulandı:** negatif metin ve pozitif `datetime.time` değerleri `_time_to_seconds` ile aynı eksene doğru oturuyor; sıfır geçişi 72 hayvanda da sürekli.
+- ✅ **CSH_CON rat1 ikinci bloğu teşhis edildi:** ikinci kayıt değil — MET tablosu aynı sayfaya solunum başlıklarının altına yapıştırılmış (`CO2ref` sütunu `MVb` altına düşüyor, o yüzden negatif). `_truncate_at_time_break` artık zaman geri sıçradığında sayfayı kesiyor ve uyarı basıyor. Tüm dosyalarda taranan tek kirli sayfa budur.
+- ✅ `src/ts_parser.py` testlendi (`tests/test_ts_parser.py`).
+
+**Hâlâ açık:**
+
 - `ts_phases.py` protokol docstring'i transkriptle uyuşmuyor (ACC/NX-burst fazları)
-- CSH_CON rat1 ham sayfasında sonda fizyolojik olmayan ikinci bir blok var (MVb negatif)
-- Ham veride negatif zamanlar metin, pozitif zamanlar `datetime.time` — t=0 hizası doğrulanmadı
 - `ts_preprocessing.py` sabit kodlu dışlama eşikleri, `wbp-data-audit.md` kuralıyla çelişiyor
+- `ts_phases.py` ve `ts_preprocessing.py` hâlâ hiçbir yerden import edilmiyor, testleri yok
+- Kayıt pencereleri hayvanlar arasında değişiyor (baseline −70,1 .. −52,8 dk; son +22,6 .. +35,0 dk) — erken pencere eşiği seçilirken bu dikkate alınmalı
